@@ -22,8 +22,30 @@ jobs:
       - name: Run tests
         run: pytest
 
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Bandit
+        run: pip install bandit
+
+      - name: Run Bandit
+        run: bandit -r app -ll -f txt -o bandit-report.txt
+
+      - name: Upload SAST report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bandit-report
+          path: bandit-report.txt
+
   docker:
-    needs: test
+    needs: [test, sast]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
