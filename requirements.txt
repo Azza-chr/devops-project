@@ -4,3 +4,5 @@ prometheus-client
 opentelemetry-sdk
 opentelemetry-exporter-otlp-proto-http
 opentelemetry-instrumentation-fastapi
+pytest
+httpx
