@@ -81,7 +81,11 @@ jobs:
         run: |
           docker build -t devops-api .
           docker run -d -p 8000:8000 --name api devops-api
-          curl --retry 15 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+          curl --retry 20 --retry-all-errors --retry-delay 2 http://localhost:8000/health
+
+      - name: Show API logs on failure
+        if: failure()
+        run: docker logs api
 
       - name: Run OWASP ZAP API scan
         uses: zaproxy/action-api-scan@v0.10.0
