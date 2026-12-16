@@ -1,0 +1,74 @@
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | {"timestamp": "2026-12-16T21:58:53", "level": "INFO", "message": "request completed", "request_id": "29eac9bf-d951-40ae-b7a6-db902c51f98b", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.29}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:58:58", "level": "INFO", "message": "request completed", "request_id": "ed70bbcf-bc4b-443d-a41b-2facf8c5d71a", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.26}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:03", "level": "INFO", "message": "request completed", "request_id": "1cfae574-bbe3-4acc-a63b-4df13910f5c7", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.68}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:08", "level": "INFO", "message": "request completed", "request_id": "2a0970d2-3717-419f-ad85-e25ac21113a6", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.44}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:13", "level": "INFO", "message": "request completed", "request_id": "a6a9432c-1aae-47be-95c2-065ddd7d0291", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.36}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:18", "level": "INFO", "message": "request completed", "request_id": "a1145357-462d-418b-bb5f-3ad9f89d7371", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.43}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:23", "level": "INFO", "message": "request completed", "request_id": "6c92b91f-29bb-4108-86d9-793263afd357", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 0.96}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:28", "level": "INFO", "message": "request completed", "request_id": "4ca6ed95-2b19-40f4-8e73-5c6f2d0ead20", "method": "GET", "path": "/health", "trace_id": "f706c0d251aa93411e6b0f33e9251841", "status": 200, "duration_ms": 0.63}
+api-1  | INFO:     172.23.0.1:38790 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:28", "level": "WARNING", "message": "request completed", "request_id": "afd553dd-6315-4821-864b-d79e0b2683a0", "method": "POST", "path": "/items", "trace_id": "9beebb70d3fa766e1815f9806e3af6de", "status": 422, "duration_ms": 1.54}
+api-1  | INFO:     172.23.0.1:38792 - "POST /items HTTP/1.1" 422 Unprocessable Entity
+api-1  | {"timestamp": "2026-12-16T21:59:28", "level": "WARNING", "message": "request completed", "request_id": "24f41f24-2323-44f4-b8ad-11fefe3ccd3e", "method": "GET", "path": "/items/1", "trace_id": "2a73d829e54ac229b833d306c4e27f3e", "status": 404, "duration_ms": 0.81}
+api-1  | INFO:     172.23.0.1:38798 - "GET /items/1 HTTP/1.1" 404 Not Found
+api-1  | {"timestamp": "2026-12-16T21:59:28", "level": "WARNING", "message": "request completed", "request_id": "92868e8a-7462-4b1d-8092-e6a82bee3b7f", "method": "GET", "path": "/items/99", "trace_id": "66b53246ce4cc7371b28c9dd1680283a", "status": 404, "duration_ms": 1.23}
+api-1  | INFO:     172.23.0.1:38804 - "GET /items/99 HTTP/1.1" 404 Not Found
+api-1  | {"timestamp": "2026-12-16T21:59:28", "level": "INFO", "message": "request completed", "request_id": "4176eb09-e093-4575-adbe-510b8e98a8d1", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.54}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:29", "level": "ERROR", "message": "unhandled error", "request_id": "a14bb8e4-7c26-4e83-8687-5b77438168b3", "method": "GET", "path": "/error", "trace_id": "c164ca1409df234651cacaacf8c2ad20", "status": 500, "duration_ms": 0.76, "exception": "Traceback (most recent call last):\n  File \"/code/app/main.py\", line 81, in observe_requests\n    response = await call_next(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py\", line 179, in call_next\n    raise app_exc from app_exc.__cause__ or app_exc.__context__\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py\", line 149, in coro\n    await self.app(scope, receive_or_disconnect, send_no_error)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/code/app/main.py\", line 140, in trigger_error\n    raise RuntimeError(\"simulated failure\")\nRuntimeError: simulated failure"}
+api-1  | INFO:     172.23.0.1:38812 - "GET /error HTTP/1.1" 500 Internal Server Error
+api-1  | {"timestamp": "2026-12-16T21:59:33", "level": "INFO", "message": "request completed", "request_id": "d0988d4a-2072-40f2-8164-dacfd3990534", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.01}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:38", "level": "INFO", "message": "request completed", "request_id": "1ab83496-dbb0-461d-b413-725bf3fa79ec", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.93}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:43", "level": "INFO", "message": "request completed", "request_id": "10a388f8-d6d5-4cbe-b330-6085daf8ae2c", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.55}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:48", "level": "INFO", "message": "request completed", "request_id": "082f43d7-a271-416c-97a8-69aca12ea33e", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.75}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:51", "level": "INFO", "message": "request completed", "request_id": "4a72e766-4051-4cbe-bf2b-8e8bef3822de", "method": "POST", "path": "/items", "trace_id": "5e6d11f26d50314e2e8019bc1aaa76c1", "status": 201, "duration_ms": 1.27}
+api-1  | INFO:     172.23.0.1:44932 - "POST /items HTTP/1.1" 201 Created
+api-1  | {"timestamp": "2026-12-16T21:59:53", "level": "INFO", "message": "request completed", "request_id": "4a752dcb-f16a-43b5-a2a2-c8fa052aa184", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.32}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:57", "level": "INFO", "message": "request completed", "request_id": "5f95aa1f-7245-4790-a764-926cb8482d56", "method": "GET", "path": "/items/1", "trace_id": "6aa2420ad999aecd3e7287450039b8b0", "status": 200, "duration_ms": 0.59}
+api-1  | INFO:     172.23.0.1:40622 - "GET /items/1 HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:58", "level": "INFO", "message": "request completed", "request_id": "36eaad9c-03bb-45a8-9ed9-cc1fd3b89353", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 4.6}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T21:59:58", "level": "INFO", "message": "request completed", "request_id": "314dd30b-54ea-4fba-b55d-c0bbc51588c6", "method": "GET", "path": "/items", "trace_id": "491f92cb335b43d2d20654f6cbf99dcf", "status": 200, "duration_ms": 0.7}
+api-1  | INFO:     172.23.0.1:40638 - "GET /items HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:03", "level": "INFO", "message": "request completed", "request_id": "b7c9a1aa-a97e-4d78-805b-a1956d8cf38e", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.69}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:08", "level": "INFO", "message": "request completed", "request_id": "288dbfa0-d4c1-458a-93d1-340977b117b3", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.61}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:13", "level": "INFO", "message": "request completed", "request_id": "9d989d57-1a83-44e3-ad94-bcf634a63381", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 5.09}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:18", "level": "INFO", "message": "request completed", "request_id": "7d65a443-dab8-4f0b-9acf-5dc692af8acd", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 4.01}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:23", "level": "INFO", "message": "request completed", "request_id": "a4fe879b-4fad-4dbb-aa54-2ec8b838ae30", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 4.2}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:28", "level": "INFO", "message": "request completed", "request_id": "a6514ba3-4d5c-4647-b9cf-ea2e00b77633", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.0}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:33", "level": "INFO", "message": "request completed", "request_id": "3b0d4d25-c520-43ca-9ea4-94d377e4d12c", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.8}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:38", "level": "INFO", "message": "request completed", "request_id": "aaed0bb4-c7b9-4d7a-a0e0-dd8d8e4133fb", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.69}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:43", "level": "INFO", "message": "request completed", "request_id": "8deb352c-c82e-4aa0-9e42-9695157e2e11", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.28}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:48", "level": "INFO", "message": "request completed", "request_id": "f16cce95-3d73-4358-9686-57e3c82f97fb", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 4.19}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:53", "level": "INFO", "message": "request completed", "request_id": "c87408ca-858c-49b4-8cd1-8bc94cd8f6b0", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.21}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:00:58", "level": "INFO", "message": "request completed", "request_id": "db5ce671-1030-4fe5-98c9-962f3f309126", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.17}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
+api-1  | {"timestamp": "2026-12-16T22:01:03", "level": "INFO", "message": "request completed", "request_id": "f0d99b52-0d7c-4203-996d-c7a7a38fefbd", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 3.81}
+api-1  | INFO:     172.23.0.4:50706 - "GET /metrics HTTP/1.1" 200 OK
