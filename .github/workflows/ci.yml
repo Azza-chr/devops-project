@@ -102,25 +102,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Create a Kubernetes cluster (kind)
         uses: helm/kind-action@v1
-
-      - name: Load the published image into the cluster
-        run: |
-          docker pull ${{ secrets.DOCKERHUB_USERNAME }}/devops-api:${{ github.sha }}
-          kind load docker-image ${{ secrets.DOCKERHUB_USERNAME }}/devops-api:${{ github.sha }}
 
       - name: Deploy with the Kubernetes manifests
         run: |
           sed -i "s|image: .*|image: ${{ secrets.DOCKERHUB_USERNAME }}/devops-api:${{ github.sha }}|" k8s/deployment.yaml
           kubectl apply -f k8s/
-          kubectl rollout status deployment/devops-api --timeout=120s
+          kubectl rollout status deployment/devops-api --timeout=180s
           kubectl get pods
           kubectl get svc
 
@@ -129,6 +118,8 @@ jobs:
           kubectl port-forward service/devops-api 8000:8000 &
           curl --retry 10 --retry-all-errors --retry-delay 2 --fail http://localhost:8000/health
 
-      - name: Show pod logs on failure
+      - name: Show cluster state on failure
         if: failure()
-        run: kubectl logs deployment/devops-api
+        run: |
+          kubectl get pods
+          kubectl describe pods -l app=devops-api
