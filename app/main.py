@@ -85,7 +85,11 @@ async def observe_requests(request: Request, call_next):
         fields["status"] = 500
         fields["duration_ms"] = round(duration * 1000, 2)
         logger.exception("unhandled error", extra={"extra_fields": fields})
-        return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Internal server error"},
+            headers={"X-Request-ID": request_id},
+        )
 
     duration = time.perf_counter() - start
     record_metrics(request, response.status_code, duration)
